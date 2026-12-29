@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "scikit-learn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "seaborn": "0.13.2",
+  "plotly": "5.20.0",
+  "shap": "not installed; exact linear interventional fallback executed",
+  "code_cells_passed": 11,
+  "dashboard": "Plotly figure serialization and offline HTML export passed; interactive rendering in original Colab confirmed by provided screenshot; revised UI not browser-tested",
+  "execution": "Sequential code-cell execution in a headless Python process; not a full Jupyter kernel run"
+}
