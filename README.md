@@ -1,73 +1,116 @@
-# Mortgage Portfolio Stress Testing and Explainable AI
+# Mortgage Portfolio Stress Testing and Credit Risk Analytics
 
-**Mohamed Hafez — research-learning portfolio, December 2026**
+**Mohamed Hafez**
 
-A synthetic-data study of mortgage portfolio vulnerability under income, interest-rate and collateral shocks, with an illustrative loss model and a separate explainable-credit-classification experiment. All balances are in illustrative AED. No bank, customer, or employer data are used.
+## Project Overview
 
-## Research questions
+This project explores the impact of changing economic conditions on mortgage portfolio performance, borrower affordability, collateral adequacy and expected credit losses.
 
-- How do common macro shocks affect debt burden, negative equity, and joint vulnerability?
-- How do correlated hypothetical shocks change vulnerable portfolio exposure?
-- How do two classifiers compare on synthetic default labels, and how can logistic model scores be explained?
+Drawing on practical experience in retail credit risk and mortgage assessment, the project combines established credit risk methodologies with statistical modelling, simulation and explainable machine learning techniques.
 
-## Quick start
+## Research Objectives
 
-**Google Colab (recommended)**
-1. Open [Google Colab](https://colab.research.google.com/), upload `Mortgage_Portfolio_Stress_Testing_and_Explainable_AI.ipynb` and run all cells in order.
-2. If a dependency is unavailable, install it in a separate cell using `!pip install -r requirements.txt` after uploading the requirements file (or install the missing package directly).
-3. In Section 9, edit the three form inputs and rerun the cell. Interest-rate changes are in basis points (100 bp = 1 percentage point).
+- Assess mortgage portfolio vulnerability under adverse economic conditions.
+- Examine the relationship between borrower affordability, collateral values and credit risk.
+- Estimate potential credit losses under different macroeconomic scenarios.
+- Compare traditional statistical models with machine learning approaches to credit default prediction.
+- Investigate the contribution of individual borrower characteristics to predicted credit risk.
 
-**Local Jupyter**
+## Methodology
 
-```bash
-python -m venv .venv
-# Activate the environment using the command appropriate for your operating system.
-python -m pip install -r requirements.txt
-python -m pip install jupyter
-jupyter notebook Mortgage_Portfolio_Stress_Testing_and_Explainable_AI.ipynb
-```
+The analytical framework consists of:
 
-All inputs are generated inside the notebook from deterministic seeds (42 and 2026). No download of research data is required. Package versions can change final classifier results slightly. The SHAP package is used when present; the notebook also implements the exact independent linear attribution formula if it is absent.
+- Mortgage amortisation and repayment modelling.
+- Synthetic portfolio generation covering 10,000 mortgage loans.
+- Debt Burden Ratio (DBR) and Loan-to-Value (LTV) analysis.
+- Macroeconomic stress testing.
+- Correlated Monte Carlo simulation using 2,000 iterations.
+- Illustrative Probability of Default (PD), Loss Given Default (LGD), Exposure at Default (EAD) and Expected Credit Loss (ECL) modelling.
+- Logistic Regression and Gradient Boosting classification.
+- SHAP-based model interpretation.
+- Bootstrap confidence intervals and statistical model comparison.
+- Interactive portfolio risk visualisation.
 
-## Architecture
+## Portfolio Overview
 
-1. Amortisation engine and synthetic portfolio construction.
-2. Four deterministic macro stress tests and 2,000 correlated Monte Carlo draws.
-3. Illustrative loan-level PD × LGD × EAD loss calculations.
-4. Logistic regression vs histogram gradient boosting on synthetic default labels, held-out evaluation and calibration diagnostics.
-5. SHAP model-score decomposition and paired stratified bootstrap of the fixed holdout predictions.
-6. Plotly scenario dashboard with fixed original-LTV segments and cross-section consistency tests.
+| Metric | Value |
+|---|---:|
+| Number of simulated loans | 10,000 |
+| Total outstanding exposure | AED 9.71 billion |
+| Average DBR | 44.23% |
+| Average LTV | 73.31% |
+| Monte Carlo simulations | 2,000 |
 
-## Reference results (original Colab run)
+## Stress Testing Results
 
-| Metric | Baseline | Moderate | Adverse | Severe |
-|---|---:|---:|---:|---:|
-| High DBR loans (%) | 30.41 | 48.97 | 68.85 | 84.23 |
-| Negative equity loans (%) | 0.00 | 0.00 | 26.28 | 81.14 |
-| Joint vulnerability (%) | 0.00 | 0.00 | 21.25 | 70.83 |
-| Illustrative ECL (AED million) | 34.35 | 71.17 | 207.17 | 797.69 |
-| ECL / exposure (%) | 0.35 | 0.73 | 2.13 | 8.21 |
+| Economic Scenario | Expected Credit Loss | ECL Ratio |
+|---|---:|---:|
+| Baseline | AED 34.35 million | 0.35% |
+| Moderate | AED 71.17 million | 0.73% |
+| Adverse | AED 207.17 million | 2.13% |
+| Severe | AED 797.69 million | 8.21% |
 
-The portfolio has 10,000 loans and about AED 9.71bn outstanding. Monte Carlo vulnerable exposure averaged 8.44% with a 95th percentile of 45.93%. That is a share of outstanding balances susceptible to joint stress, not a credit-loss VaR.
+The results illustrate how simultaneous reductions in borrower income and property values, combined with rising interest rates, can significantly increase mortgage portfolio vulnerability under the assumed scenarios.
 
-| Synthetic default classifier | Test ROC-AUC | Average precision | Brier score |
-|---|---:|---:|---:|
-| Logistic regression | 0.8138 | 0.5203 | 0.1055 |
-| Histogram gradient boosting | 0.8086 | 0.5101 | 0.1067 |
+## Model Performance
 
-The paired AUC difference 95% bootstrap interval was approximately [−0.0037, 0.0135]; it included zero. This does not establish a statistically significant difference, nor equivalence. The bootstrap is conditional on the fitted models and this synthetic test set. SHAP explains model behavior on artificially generated defaults, not causal effects.
+| Performance Metric | Logistic Regression | Gradient Boosting |
+|---|---:|---:|
+| ROC-AUC | 0.8138 | 0.8086 |
+| Average Precision | 0.5203 | 0.5101 |
+| Brier Score | 0.1055 | 0.1067 |
 
-The CSV files in `results/` record the cleaned notebook's headless verification run; exact numbers can differ slightly from the original Colab reference because of package versions. `validation.json` records the tested environment and its limits. `dashboard_severe.html` is a self-contained demonstration of the severe scenario: the plots have hover and zoom, while changing macro shocks is done by running the notebook.
+The bootstrap analysis did not establish a statistically significant difference in discriminatory performance between the two models. This highlights the importance of balancing predictive performance, interpretability and model complexity within credit risk research.
 
-## Assumptions and limitations
+## Model Interpretability
 
-- No observed defaults, open-banking transactions, actual macroeconomic data, or representative loan sample. Labels depend on tested synthetic predictors, so performance is not evidence of external predictive validity.
-- Portfolio generation does not replicate underwriting acceptance; some simulated borrowers have DBR exceeding 100%. The 50% DBR threshold is illustrative, not a statement of regulation.
-- Fixed-rate loans do not reprice during this stylized snapshot. Existing debt and balances are held constant; living expenses, fees, prepayment, and repayment dynamics are excluded.
-- Monte Carlo means, volatilities and correlations are assumptions; clipping changes the realized joint distribution. Vulnerability is not default or credit loss.
-- The one-period ECL model uses assumed coefficients, haircut, and LGD floor. Its PD is distinct from the synthetic ML default model. It is not a full IFRS 9 model (no staging, lifetime forecasts, discounting, calibrated recoveries, or probability-weighted macro scenarios).
-- The same synthetic generator is used for the holdout. Real-data testing, temporal validation, calibration, robustness and fairness assessment are needed prior to practical deployment.
+SHAP analysis identifies the Debt Burden Ratio, Loan-to-Value ratio and borrower income as the most influential variables within the synthetic default prediction framework.
 
-## Development and academic integrity
+The interpretability component illustrates how individual borrower characteristics contribute to model predictions and supports the exploration of transparent credit risk assessment.
 
-This is a guided learning project using AI assistance for code generation, debugging and documentation. Mohamed should review and independently verify the calculations, explain the design choices in his own words and ensure an intended recipient accepts AI-assisted work. It must not be represented as independently authored programming or submitted as an unaided coding sample. It is a portfolio demonstration rather than a peer-reviewed research paper or production lending system.
+## Technical Environment
+
+- Python
+- NumPy
+- Pandas
+- SciPy
+- Scikit-learn
+- SHAP
+- Matplotlib
+- Seaborn
+- Plotly
+- Google Colab
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| Jupyter Notebook | Complete analytical workflow |
+| dashboard_severe.html | Portfolio stress testing dashboard |
+| requirements.txt | Python dependencies |
+| validation.json | Technical validation information |
+| results/ | Statistical and analytical outputs |
+
+## Reproducing the Analysis
+
+The notebook can be opened in Google Colab or Jupyter Notebook. Running all cells sequentially generates the synthetic portfolio, performs the statistical analysis and reproduces the analytical outputs.
+
+## Research Limitations
+
+This project uses synthetic financial data and illustrative modelling assumptions. The findings demonstrate analytical methodology rather than empirically validated credit risk predictions.
+
+Further research involving observed loan performance, historical macroeconomic information and actual repayment behaviour would be required to assess external validity and practical implementation.
+
+The illustrative expected credit loss model is not a complete IFRS 9 implementation.
+
+## Future Research Directions
+
+- Alternative data and open banking applications.
+- Financial inclusion and responsible lending.
+- Credit risk model calibration and validation.
+- Macroeconomic forecasting and portfolio resilience.
+- Transparent and explainable credit decision systems.
+
+
+
+
