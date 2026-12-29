@@ -1,4 +1,5 @@
 # Mortgage Portfolio Stress Testing and Credit Risk Analytics
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mohhhafez221184-creator/mortgage-credit-risk-analytics/blob/main/Mortgage_Portfolio_Stress_Testing_and_Explainable_AI.ipynb)
 
 **Mohamed Hafez**
 
